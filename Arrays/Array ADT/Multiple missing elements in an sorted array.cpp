@@ -2,47 +2,50 @@
 using namespace std;
 class Array
 {
-	public:
-		   int A[10];
-		   int length;
-		   int size;
-		   void display()
-		   {
-		   	for(int i=0;i<length;i++)
-		   	{
-		   		cout<<A[i]<<" ";
-		    }
-		    cout<<endl;
+	public: 
+	       int *A;
+	       int length;
+	       void Display()
+	       {
+	       	for(int i=0;i<length;i++)
+	       	{
+	       		cout<<A[i]<<" ";
+			}
+			cout<<endl;
 		   }
-		   void Missing()
+		   void MultMiss()
 		   {
-		   	int l=0,h=length-1;
 		   	int diff=A[0]-0;
 		   	for(int i=0;i<length;i++)
 		   	{
-		   		if(A[i]-i!=diff)
-		   		{
-		   			while(diff<A[i]-i)
-		   			{
-		   				cout<<"Missing elements are:"<<i+diff<<endl;
-		   				diff++;
-					}
-				}
+			   if(A[i]-i!=diff)
+			   {
+			     while(diff<A[i]-i)
+				 {
+				 	cout<<"Missing Element: "<<i+diff<<endl;;
+				 	diff++;
+				 }	
+			   }   		
 			}
 		   }
+		   
 };
 int main()
 {
-	Array ar1;
-	cout<<"Enter Number of Elements:";
-	cin>>ar1.length;
-	ar1.size=10;
-	cout<<"Enter "<<ar1.length<<" Elements:";
-	for(int i=0;i<ar1.length;i++)
+	Array arr1;
+	cout<<"Enter The Length of The Array:";
+	cin>>arr1.length;
+	
+	arr1.A=new int[arr1.length];
+	
+	cout<<"Enter "<<arr1.length<<" Elements:";
+	for(int i=0;i<arr1.length;i++)
 	{
-		cin>>ar1.A[i];
+		cin>>arr1.A[i];
 	}
-	ar1.display();
-	ar1.Missing();
+	arr1.Display();
+	arr1.MultMiss();
+	delete []arr1.A;
 	return 0;
+	
 }
